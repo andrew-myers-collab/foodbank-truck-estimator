@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food drive truck estimator</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; padding: 12px; max-width: 100%; color: #1d2a1d; background: #f6f8f4; }
+  main { max-width: 56rem; width: 100%; margin: 0 auto; }
+  h1 { font-size: 1.5rem; margin: 0 0 .25rem; }
+  h2 { font-size: 1.15rem; margin: 0 0 .5rem; }
+  section { background: #fff; border: 1px solid #cfd8c8; border-radius: 6px; padding: 12px; margin: 0 0 12px; max-width: 100%; }
+  label { display: block; font-size: .85rem; color: #354635; min-width: 0; }
+  input, select, textarea, button { font: inherit; max-width: 100%; }
+  input, select, textarea { width: 100%; min-width: 0; padding: 6px; border: 1px solid #99a893; border-radius: 4px; background: #fff; }
+  button { padding: 7px 12px; border: 1px solid #2f6b2f; background: #2f6b2f; color: #fff; border-radius: 4px; cursor: pointer; }
+  button.plain { background: #fff; color: #2f6b2f; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: 8px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+  .line { border: 1px solid #dde4d8; border-radius: 4px; padding: 8px; margin: 0 0 8px; }
+  .note { font-size: .85rem; color: #4a5a4a; margin: .25rem 0; }
+  .plan p { font-size: 1.1rem; margin: .25rem 0; }
+  .warn { background: #fff4d6; border: 1px solid #e3c36a; border-radius: 4px; padding: 6px 8px; margin: 4px 0; overflow-wrap: anywhere; }
+  table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+  th, td { border-bottom: 1px solid #dde4d8; padding: 4px; text-align: left; vertical-align: top; overflow-wrap: anywhere; font-size: .9rem; }
+  .units label { display: inline; margin-right: 12px; }
+  .units input { width: auto; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .noprint { display: none !important; }
+    section { border: 0; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="noprint">
+    <h1>Food drive truck estimator</h1>
+    <p class="note">Type the cases you expect by food type. The page tells you how many pallets and trucks you need. This is a planning estimate. Check the real truck and pallet sizes.</p>
+  </section>
+
+  <section class="noprint inputs" id="inputs">
+    <h2>1. Your drive</h2>
+    <label>Drive name <input id="driveName" value="Our food drive"></label>
+    <p class="units"><strong>Units:</strong>
+      <label><input type="radio" name="system" value="us"> US (inches, pounds)</label>
+      <label><input type="radio" name="system" value="metric"> Metric (cm, kg)</label>
+    </p>
+    <div id="lines"></div>
+    <div class="row">
+      <select id="presetPick" aria-label="Food preset"></select>
+      <button type="button" id="addPreset">Add food</button>
+      <button type="button" class="plain" id="addBlank">Add blank line</button>
+    </div>
+
+    <h2 style="margin-top:16px">2. Pallet <span class="note">(common sizes, check your own)</span></h2>
+    <div class="grid" id="palletFields"></div>
+
+    <h2 style="margin-top:16px">3. Truck</h2>
+    <label>Truck type <select id="truckPick"></select></label>
+    <div class="grid" id="truckFields"></div>
+    <p class="note">Truck sizes are typical values. Check your truck.</p>
+
+    <h2 style="margin-top:16px">Copy in and out (CSV)</h2>
+    <p class="note">Columns: food,cases,length_cm,width_cm,height_cm,weight_kg. The header is optional. CSV always uses cm and kg.</p>
+    <textarea id="csvBox" rows="5" aria-label="CSV text"></textarea>
+    <div class="row">
+      <button type="button" id="csvIn">Use this CSV</button>
+      <button type="button" class="plain" id="csvOut">Fill box from the table</button>
+      <button type="button" class="plain" id="resetBtn">Start over</button>
+    </div>
+  </section>
+
+  <section id="result" class="plan">
+    <h2 id="printTitle">Plan</h2>
+    <div id="planText"></div>
+    <div id="warnings"></div>
+    <div id="palletTable"></div>
+    <div class="row noprint"><button type="button" id="printBtn">Print the plan</button></div>
+  </section>
+</main>
+<script src="units.js"></script>
+<script src="stacking.js"></script>
+<script src="truck.js"></script>
+<script src="plan.js"></script>
+<script src="csv.js"></script>
+<script src="session.js"></script>
+<script src="trucks.js"></script>
+<script src="foods.js"></script>
+<script src="view.js"></script>
+</body>
+</html>
