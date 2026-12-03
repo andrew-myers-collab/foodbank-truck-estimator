@@ -1,5 +1,7 @@
 # foodbank-truck-estimator
 
+[![ci](https://github.com/andrew-myers-collab/foodbank-truck-estimator/actions/workflows/ci.yml/badge.svg)](https://github.com/andrew-myers-collab/foodbank-truck-estimator/actions/workflows/ci.yml)
+
 A food drive organizer must book a truck and bring pallets before the drive starts. A wrong guess costs a second trip or an empty truck. This page turns the expected donations (cases by food type, with case size and weight) into a count of pallets and trucks, in plain words. It is one HTML page with small tested modules. It has no framework, no build step, no server, and makes no network request.
 
 ## Quick start
